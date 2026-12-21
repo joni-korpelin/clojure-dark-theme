@@ -1,0 +1,16 @@
+{
+  "scopeName": "clojure-dark.injections",
+  "injectionSelector": "L:source.clojure -comment -string",
+  "patterns": [
+    {
+      "comment": "Special forms that the VS Code and Calva grammars treat as function calls.",
+      "match": "(?<=\\()(?:\\.|new|quote|set!|var|monitor-enter|monitor-exit|(?:case|deftype|fn|let|letfn|loop|reify|clojure\\.core/import)\\*)(?=[\\s,()\\[\\]{}\";]|$)",
+      "name": "storage.control.clojure"
+    },
+    {
+      "comment": "The host grammar consumes calls and keywords whole. Only a value reference leaves its name to be matched after the slash.",
+      "match": "(?<=/)[\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*",
+      "name": "entity.name.variable.clojure.qualified"
+    }
+  ]
+}

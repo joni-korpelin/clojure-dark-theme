@@ -1,5 +1,5 @@
 (ns sample
-  (:require [book]
+  (:require [book :refer [title-and-year]]
             [clojure.string :as str]))
 
 (def books
@@ -9,6 +9,10 @@
 (defn reading-list [books]
   (let [unread (remove :read? books)]
     (when (seq unread)
+      (println "formatter used " title-and-year)
+      (if title-and-year
+        "asd"
+        "test")
       (str/join ", "
                 (for [entry unread]
                   (book/format-entry book/title-and-year entry))))))

@@ -17,14 +17,14 @@
   "files": [
     "LICENSE",
     "themes/clojure-dark-color-theme.json",
-    "syntaxes/qualified-vars.tmLanguage.json"
+    "syntaxes/clojure.tmLanguage.json"
   ],
   "contributes": {
     "grammars": [
       {
-        "scopeName": "clojure-dark.qualified-vars",
+        "scopeName": "clojure-dark.injections",
         "injectTo": ["source.clojure"],
-        "path": "./syntaxes/qualified-vars.tmLanguage.json"
+        "path": "./syntaxes/clojure.tmLanguage.json"
       }
     ],
     "themes": [

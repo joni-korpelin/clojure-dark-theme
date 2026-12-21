@@ -3,6 +3,10 @@
   "name": "Clojure Dark",
   "type": "dark",
   "semanticHighlighting": true,
+  "semanticTokenColors": {
+    "variable:clojure": "#CDD7E1",
+    "variable.defaultLibrary:clojure": "#FFA3BC"
+  },
   "colors": {
     "foreground": "#BCC8D4",
     "focusBorder": "#80BFFF",
@@ -10,6 +14,11 @@
     "input.placeholderForeground": "#899DAF",
     "dropdown.background": "#182431",
     "dropdown.foreground": "#BCC8D4",
+    "quickInput.background": "#182431",
+    "keybindingLabel.background": "#1C2A38",
+    "keybindingLabel.foreground": "#BCC8D4",
+    "keybindingLabel.border": "#284664",
+    "keybindingLabel.bottomBorder": "#284664",
     "editor.background": "#0E141B",
     "editor.foreground": "#CDD7E1",
     "editorCursor.foreground": "#A6E388",
@@ -60,9 +69,14 @@
       "settings": { "foreground": "#A6E388" }
     },
     {
-      "name": "Numbers, booleans, nil, and escapes",
+      "name": "Numbers, language constants and escapes",
       "scope": ["constant.numeric", "constant.language", "constant.character.escape"],
       "settings": { "foreground": "#FFB77D" }
+    },
+    {
+      "name": "Booleans",
+      "scope": "constant.language.boolean",
+      "settings": { "foreground": "#FF8A30" }
     },
     {
       "name": "Control flow and definitions",
@@ -75,14 +89,14 @@
       "settings": { "foreground": "#b560fa" }
     },
     {
-      "name": "Functions, Clojure definitions and qualified vars",
+      "name": "Functions and Clojure symbols",
       "scope": [
         "source entity.name.function",
         "source support.function",
         "text entity.name.function",
         "text support.function",
         "entity.global.clojure",
-        "entity.name.variable.clojure.qualified"
+        "entity.name.variable.clojure"
       ],
       "settings": { "foreground": "#008CFF" }
     },

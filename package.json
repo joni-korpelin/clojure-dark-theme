@@ -3,13 +3,18 @@
   "displayName": "Clojure Dark",
   "description": "A dark VS Code theme with distinct colors for Clojure forms, keywords, and function names.",
   "version": "0.0.1",
+  "license": "0BSD",
   "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joni-korpelin/clojure-dark-theme.git"
+  },
   "engines": {
     "vscode": "^1.70.0"
   },
   "categories": ["Themes"],
   "keywords": ["clojure", "clojurescript", "edn", "dark"],
-  "files": ["themes/clojure-dark-color-theme.json"],
+  "files": ["LICENSE", "themes/clojure-dark-color-theme.json"],
   "contributes": {
     "themes": [
       {

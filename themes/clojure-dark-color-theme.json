@@ -1,0 +1,112 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "Clojure Dark",
+  "type": "dark",
+  "semanticHighlighting": true,
+  "colors": {
+    "foreground": "#CBD6E2",
+    "focusBorder": "#80BFFF",
+    "editor.background": "#0E141B",
+    "editor.foreground": "#DFE7EF",
+    "editorCursor.foreground": "#A6E388",
+    "editor.lineHighlightBackground": "#16202B",
+    "editor.selectionBackground": "#234463",
+    "editor.inactiveSelectionBackground": "#2a3b502c",
+    "editor.selectionHighlightBackground": "#709ED130",
+    "editor.hoverHighlightBackground": "#8399AF18",
+    "editor.wordHighlightBackground": "#8399AF20",
+    "editor.wordHighlightStrongBackground": "#8399AF28",
+    "editor.wordHighlightTextBackground": "#8399AF20",
+    "editorLineNumber.foreground": "#65788C",
+    "editorLineNumber.activeForeground": "#CBD6E2",
+    "editorBracketMatch.background": "#A6E38820",
+    "editorBracketMatch.border": "#A6E388",
+    "editorBracketHighlight.foreground1": "#80BFFF",
+    "editorBracketHighlight.foreground2": "#A6E388",
+    "editorBracketHighlight.foreground3": "#CEAAF9",
+    "activityBar.background": "#080D12",
+    "activityBar.activeBorder": "#A6E388",
+    "activityBarBadge.background": "#A6E388",
+    "activityBarBadge.foreground": "#111820",
+    "sideBar.background": "#0A1016",
+    "list.activeSelectionBackground": "#284664",
+    "list.hoverBackground": "#1C2A38",
+    "editorGroupHeader.tabsBackground": "#080D12",
+    "tab.activeBackground": "#0E141B",
+    "tab.activeBorderTop": "#80BFFF",
+    "tab.inactiveBackground": "#0A1016",
+    "panel.background": "#0E141B",
+    "statusBar.background": "#1C3044",
+    "statusBar.noFolderBackground": "#1C3044",
+    "titleBar.activeBackground": "#080D12"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": "comment",
+      "settings": { "foreground": "#8B9FB1", "fontStyle": "italic" }
+    },
+    {
+      "name": "Strings",
+      "scope": "string",
+      "settings": { "foreground": "#A6E388" }
+    },
+    {
+      "name": "Numbers, booleans, nil, and escapes",
+      "scope": ["constant.numeric", "constant.language", "constant.character.escape"],
+      "settings": { "foreground": "#FFB77D" }
+    },
+    {
+      "name": "Control flow and definitions",
+      "scope": ["source keyword", "text keyword", "storage"],
+      "settings": { "foreground": "#CEAAF9" }
+    },
+    {
+      "name": "Clojure definitions and control forms",
+      "scope": ["keyword.control.clojure", "storage.control.clojure"],
+      "settings": { "foreground": "#b560fa" }
+    },
+    {
+      "name": "Functions and Clojure definitions",
+      "scope": [
+        "source entity.name.function",
+        "source support.function",
+        "text entity.name.function",
+        "text support.function",
+        "entity.global.clojure"
+      ],
+      "settings": { "foreground": "#80BFFF" }
+    },
+    {
+      "name": "Types and namespaces",
+      "scope": [
+        "source entity.name.type",
+        "source support.type",
+        "text entity.name.type",
+        "text support.type",
+        "entity.name.namespace",
+        "meta.symbol.namespace.clojure"
+      ],
+      "settings": { "foreground": "#FFD580" }
+    },
+    {
+      "name": "Clojure keyword namespaces",
+      "scope": "entity.name.type.keyword.namespace.clojure",
+      "settings": { "foreground": "#A7AEFF" }
+    },
+    {
+      "name": "Clojure keywords",
+      "scope": [
+        "constant.keyword.clojure",
+        "variable.other.event.keyword.separator.clojure",
+        "keyword.control.keyword.name.clojure"
+      ],
+      "settings": { "foreground": "#70DBCC" }
+    },
+    {
+      "name": "Dynamic vars",
+      "scope": ["meta.symbol.dynamic.clojure", "entity.name.variable.dynamic.clojure"],
+      "settings": { "foreground": "#FFA3BC" }
+    }
+  ]
+}

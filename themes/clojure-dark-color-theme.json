@@ -83,7 +83,7 @@
         "text support.function",
         "entity.global.clojure"
       ],
-      "settings": { "foreground": "#80BFFF" }
+      "settings": { "foreground": "#45A7FF" }
     },
     {
       "name": "Types and namespaces",
@@ -100,7 +100,7 @@
     {
       "name": "Clojure keyword namespaces",
       "scope": "entity.name.type.keyword.namespace.clojure",
-      "settings": { "foreground": "#A7AEFF" }
+      "settings": { "foreground": "#8791FF" }
     },
     {
       "name": "Clojure keywords",
@@ -109,7 +109,7 @@
         "variable.other.event.keyword.separator.clojure",
         "keyword.control.keyword.name.clojure"
       ],
-      "settings": { "foreground": "#70DBCC" }
+      "settings": { "foreground": "#00D1B5" }
     },
     {
       "name": "Dynamic vars",

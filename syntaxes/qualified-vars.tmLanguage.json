@@ -1,0 +1,11 @@
+{
+  "scopeName": "clojure-dark.qualified-vars",
+  "injectionSelector": "L:source.clojure -comment -string",
+  "patterns": [
+    {
+      "comment": "The host grammar consumes calls and keywords whole. Only a value reference leaves its name to be matched after the slash.",
+      "match": "(?<=/)[\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*",
+      "name": "entity.name.variable.clojure.qualified"
+    }
+  ]
+}

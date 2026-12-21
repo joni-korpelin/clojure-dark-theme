@@ -75,15 +75,16 @@
       "settings": { "foreground": "#b560fa" }
     },
     {
-      "name": "Functions and Clojure definitions",
+      "name": "Functions, Clojure definitions and qualified vars",
       "scope": [
         "source entity.name.function",
         "source support.function",
         "text entity.name.function",
         "text support.function",
-        "entity.global.clojure"
+        "entity.global.clojure",
+        "entity.name.variable.clojure.qualified"
       ],
-      "settings": { "foreground": "#45A7FF" }
+      "settings": { "foreground": "#008CFF" }
     },
     {
       "name": "Types and namespaces",
@@ -109,7 +110,7 @@
         "variable.other.event.keyword.separator.clojure",
         "keyword.control.keyword.name.clojure"
       ],
-      "settings": { "foreground": "#00D1B5" }
+      "settings": { "foreground": "#00B882" }
     },
     {
       "name": "Dynamic vars",

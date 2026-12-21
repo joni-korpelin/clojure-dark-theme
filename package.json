@@ -14,8 +14,19 @@
   },
   "categories": ["Themes"],
   "keywords": ["clojure", "clojurescript", "edn", "dark"],
-  "files": ["LICENSE", "themes/clojure-dark-color-theme.json"],
+  "files": [
+    "LICENSE",
+    "themes/clojure-dark-color-theme.json",
+    "syntaxes/qualified-vars.tmLanguage.json"
+  ],
   "contributes": {
+    "grammars": [
+      {
+        "scopeName": "clojure-dark.qualified-vars",
+        "injectTo": ["source.clojure"],
+        "path": "./syntaxes/qualified-vars.tmLanguage.json"
+      }
+    ],
     "themes": [
       {
         "label": "Clojure Dark",

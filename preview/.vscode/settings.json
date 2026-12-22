@@ -1,3 +1,16 @@
 {
-  "workbench.colorTheme": "Clojure Dark"
+  "workbench.colorTheme": "Clojure Dark",
+  "calva.highlight.bracketColors": ["#869FB7", "#A992CB", "#80A991"],
+  "calva.highlight.matchedBracketStyle": {
+    "backgroundColor": "#A6E38820",
+    "border": "1px solid #A6E388",
+    "borderRadius": "2px"
+  },
+  "calva.highlight.misplacedBracketStyle": {
+    "color": "#FF6B78",
+    "backgroundColor": "#FF6B7820",
+    "overviewRulerColor": "#FF6B78"
+  },
+  "calva.highlight.commentFormStyle": { "opacity": "0.82" },
+  "calva.highlight.ignoredFormStyle": { "opacity": "0.48" }
 }

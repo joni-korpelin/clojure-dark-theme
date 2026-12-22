@@ -3,14 +3,89 @@
   "injectionSelector": "L:source.clojure -comment -string",
   "patterns": [
     {
+      "begin": "(?<=\\()(ns)(?=\\s)",
+      "beginCaptures": { "1": { "name": "storage.control.clojure" } },
+      "end": "(?=[()\\[\\]{}])",
+      "name": "meta.definition.header.clojure",
+      "patterns": [
+        { "include": "#header" },
+        { "match": "[^\\s,;^()\\[\\]{}\"]+", "name": "entity.name.namespace.clojure" }
+      ]
+    },
+    {
+      "comment": "Only direct children of a libspec are namespaces and aliases. Nested :refer vectors contain vars.",
+      "begin": "(?<=\\()(:require(?:-macros)?|:use)(?=[\\s,\\[])",
+      "beginCaptures": { "1": { "name": "constant.keyword.clojure" } },
+      "end": "(?=\\))",
+      "name": "meta.require.clojure",
+      "patterns": [{ "include": "source.clojure" }]
+    },
+    {
+      "comment": "Limit docstrings and definition names to the header before the argument vector, attr-map or first arity.",
+      "begin": "(?<=\\()(defn-?|defmacro)(?=\\s)",
+      "beginCaptures": { "1": { "name": "storage.control.clojure" } },
+      "end": "(?=[()\\[\\]{}])",
+      "name": "meta.definition.header.clojure",
+      "patterns": [
+        { "include": "#header" },
+        { "match": "[^\\s,;^()\\[\\]{}\"]+", "name": "entity.name.function.definition.clojure" }
+      ]
+    },
+    {
+      "begin": "(?<=\\()(def|defonce|defmulti)(?=\\s)",
+      "beginCaptures": { "1": { "name": "storage.control.clojure" } },
+      "end": "(?=\\))",
+      "patterns": [
+        { "include": "source.clojure#metadata" },
+        { "include": "source.clojure#comment" },
+        {
+          "begin": "(\\*[^\\s,;^()\\[\\]{}\"]+\\*)|([^\\s,;^()\\[\\]{}\"]+)",
+          "beginCaptures": {
+            "1": { "name": "entity.name.variable.dynamic.clojure" },
+            "2": { "name": "entity.name.function.definition.clojure" }
+          },
+          "end": "(?=\\))",
+          "patterns": [
+            {
+              "comment": "A string immediately followed by the closing parenthesis is the value of the var.",
+              "match": "\"(?:[^\"\\\\]|\\\\.)*\"(?=[\\s,]+[^\\s,;)]|[ \\t,]*$)",
+              "name": "string.quoted.double.docstring.clojure"
+            },
+            { "include": "source.clojure" }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "(?<=\\()(?:->>?|some->>?|cond->>?|as->|doto)(?=[\\s,()\\[\\]{}\";]|$)",
+      "name": "storage.control.clojure"
+    },
+    {
       "comment": "Special forms that the VS Code and Calva grammars treat as function calls.",
       "match": "(?<=\\()(?:\\.|new|quote|set!|var|monitor-enter|monitor-exit|(?:case|deftype|fn|let|letfn|loop|reify|clojure\\.core/import)\\*)(?=[\\s,()\\[\\]{}\";]|$)",
       "name": "storage.control.clojure"
+    },
+    {
+      "comment": "Split qualified calls when the host grammar would color the entire symbol as a function.",
+      "match": "(?<=\\()([\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*)/([^\\s,()\\[\\]{}\";]+)",
+      "captures": {
+        "1": { "name": "entity.name.namespace.clojure" },
+        "2": { "name": "entity.name.function.clojure" }
+      }
     },
     {
       "comment": "The host grammar consumes calls and keywords whole. Only a value reference leaves its name to be matched after the slash.",
       "match": "(?<=/)[\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*",
       "name": "entity.name.variable.clojure.qualified"
     }
-  ]
+  ],
+  "repository": {
+    "header": {
+      "patterns": [
+        { "include": "source.clojure#metadata" },
+        { "include": "source.clojure#comment" },
+        { "include": "source.clojure#string" }
+      ]
+    }
+  }
 }

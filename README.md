@@ -1,22 +1,25 @@
-# Clojure Dark theme
+# Clojure Dark
 
 A dark VS Code theme for Clojure development, based 100% on my own preferences.
 
-## Preview
+## Clojure
 
-Open this folder in VS Code and press **F5** to launch **Preview Clojure Dark**.
-The preview workspace selects the theme and opens `preview/sample.clj`.
-No build or dependency installation is required.
+![Clojure reading list with teal keywords, blue function names and straw-colored local bindings](images/clojure-example.png)
 
-With Calva running, place the cursor on `:book/title` or `:read?` to highlight
-other occurrences. Open `preview/book.clj` to check docstrings, metadata and
-threading macros. Open [the Markdown sample](preview/sample.md) in the editor
-to compare prose, links, emphasis and fenced code.
+## Markdown
 
-Calva controls its own bracket colors and the dimming of `(comment …)` and
-`#_` forms. To use the preview styling in another workspace, copy the
-`calva.highlight` settings from [the preview settings](preview/.vscode/settings.json).
+![Markdown source with muted headings, inline code, links and Clojure code blocks](images/markdown-example.png)
 
-Edit `themes/clojure-dark-color-theme.json` and save to see changes in the
-preview window. Run **Developer: Inspect Editor Tokens and Scopes** in that
-window to see which rules apply to the code under the cursor.
+## Optional Calva settings
+
+[Calva](https://marketplace.visualstudio.com/items?itemName=betterthantomorrow.calva)
+controls bracket colors and the dimming of `(comment …)` and `#_` forms.
+To use my settings, copy the `calva.highlight.*` entries from the
+[preview settings](preview/.vscode/settings.json) into your VS Code `settings.json`.
+
+---
+
+I don't plan on actively maintaining this theme. So all future changes will be at the whims of my own preferences changing.
+
+Feel free to fork it and use the
+[developer notes](DEVELOPER_NOTES.md) to make it your own.

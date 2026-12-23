@@ -2,7 +2,7 @@
   "name": "clojure-dark",
   "displayName": "Clojure Dark",
   "description": "A dark VS Code theme with distinct colors for Clojure forms, keywords, and function names.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "0BSD",
   "publisher": "JoniKorpelin",
   "icon": "images/icon.png",

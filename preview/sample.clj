@@ -15,10 +15,11 @@
     []
     ::this-should-not-be-used)
 
-(defn reading-list [books]
+(defn reading-list
+  "Reading list docstring"
+  [books]
   (let [unread (remove :read? books)]
     (when (seq unread)
-      (println "formatter used " title-and-year)
       (if title-and-year
         "asd"
         "test")
@@ -29,6 +30,3 @@
 ;; Try changing the keywords, strings, or nested forms.
 (reading-list books)
 
-(comment
-
-  )

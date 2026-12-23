@@ -93,8 +93,113 @@ for (const [name, reg] of [['VS Code', builtinRegistry], ['Calva', calvaRegistry
 
     assert.equal(token('titles').bold, true)
     assert.equal(token('map').bold, false)
+    assert.notEqual(token('map').color, theme.colors['editor.foreground'])
+    for (const local of ['xs', 'ys']) assert.equal(token(local).color, theme.colors['editor.foreground'])
     assert.equal(token('defn').color, token('let').color)
     assert.notEqual(token('defn').color, token('map').color)
+  })
+
+  test(name + ' limits definition styling to the declared name', { skip: !reg }, async () => {
+    const token = await highlight('source.clojure', [
+      '(defmulti perimeter dispatch)',
+      '(defmethod area :sq [x] y)',
+      '(deftest ^:slow area-test (is (pos? result)))',
+      '(t/deftest other-test (is valid?))',
+      '(defrecord Square [side])',
+      '(defprotocol Shape :extend-via-metadata true (size [this]))'
+    ].join('\n'), reg)
+    for (const symbol of ['perimeter', 'area', 'area-test', 'other-test', 'Square', 'Shape']) {
+      assert.equal(token(symbol).scope, 'entity.name.function.definition.clojure')
+      assert.equal(token(symbol).bold, true)
+    }
+    assert.equal(token('t').scope, 'entity.name.namespace.clojure')
+    for (const symbol of ['dispatch', 'x', 'y', 'side', 'this']) {
+      assert.equal(token(symbol).color, theme.colors['editor.foreground'])
+      assert.equal(token(symbol).bold, false)
+    }
+  })
+
+  test(name + ' colors docstrings across lines and stops before the value or body', { skip: !reg }, async () => {
+    const token = await highlight('source.clojure', [
+      '(ns sample "Namespace docs")',
+      '(defn describe "Function docs" [x] "body")',
+      '(defprotocol Shape "Shape docs" (size [this]))',
+      '(defmulti area "Area docs"',
+      '  :type)',
+      '(def version "Version docs" "1.0")',
+      '(def ^:private greeting',
+      '  "First line with \\"quotes\\"',
+      '   and a second line."',
+      '  "hello"',
+      ')',
+      '(def limit',
+      '  "Limit docs"',
+      '  10)'
+    ].join('\n'), reg)
+    const docColor = token('Function docs').color
+    assert.notEqual(docColor, token('body').color)
+    for (const doc of [
+      'Namespace docs', 'Shape docs', 'Area docs', 'Version docs', 'Limit docs',
+      'First line with', 'quotes', 'and a second line.'
+    ]) {
+      assert.equal(token(doc).color, docColor)
+    }
+    assert.equal(token('\\"').scope, 'constant.character.escape.clojure')
+    for (const value of ['1.0', 'hello']) assert.equal(token(value).color, token('body').color)
+  })
+
+  test(name + ' keeps string values in definitions even when the closing paren is on the next line', { skip: !reg }, async () => {
+    const token = await highlight('source.clojure', [
+      '(def x   "inline"   )',
+      '(def y   "split"   ',
+      ')',
+      '(def z',
+      '  "indented")',
+      '(def date #inst "2025-01-02"',
+      ')',
+      '(defmulti area identity :default "unknown")',
+      '(def message (str "nested" "value"))',
+      '(defonce ^:dynamic *label*',
+      '  "first',
+      '   second")'
+    ].join('\n'), reg)
+    assert.equal(token('*label*').scope, 'entity.name.variable.dynamic.clojure')
+    for (const value of ['inline', 'split', 'indented', '2025-01-02', 'unknown', 'nested', 'first', 'second']) {
+      assert.equal(token(value).color, token('value').color)
+    }
+  })
+
+  test(name + ' distinguishes required namespaces and aliases from referred and qualified vars', { skip: !reg }, async () => {
+    const token = await highlight('source.clojure', [
+      '(ns sample',
+      '  (:require [book :refer [title-and-year]]',
+      '            [clojure.string :as str]))',
+      '(map str/trim titles)'
+    ].join('\n'), reg)
+    assert.equal(token(':require').scope, 'constant.keyword.clojure')
+    for (const ns of ['clojure.string', 'str', 'book']) assert.equal(token(ns).color, token('sample').color)
+    assert.notEqual(token('sample').color, token('map').color)
+    for (const v of ['title-and-year', 'trim']) assert.equal(token(v).color, token('map').color)
+    assert.equal(token('titles').color, theme.colors['editor.foreground'])
+  })
+
+  test(name + ' recognizes threading forms and leaves zip/deflate a call', { skip: !reg }, async () => {
+    const token = await highlight('source.clojure', [
+      '(-> data (zip/deflate options))',
+      '(->> xs (map inc))',
+      '(some-> item :title)',
+      '(some->> items first)',
+      '(cond-> x ok? inc)',
+      '(cond->> ys ok? reverse)',
+      '(as-> value v (+ v 1))'
+    ].join('\n'), reg)
+    for (const form of ['->', '->>', 'some->', 'some->>', 'cond->', 'cond->>', 'as->']) {
+      assert.equal(token(form).scope, 'storage.control.clojure')
+    }
+    assert.equal(token('zip').scope, 'entity.name.namespace.clojure')
+    assert.equal(token('deflate').scope, 'entity.name.function.clojure')
+    assert.equal(token('deflate').bold, false)
+    assert.equal(token('options').color, theme.colors['editor.foreground'])
   })
 
   test(name + ' resumes normal tokenization after a literal parenthesis', { skip: !reg }, async () => {

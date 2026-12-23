@@ -30,38 +30,39 @@
       "patterns": [{ "include": "source.clojure" }]
     },
     {
-      "comment": "Limit docstrings and definition names to the header before the argument vector, attr-map or first arity.",
-      "begin": "(?<=\\()(defn-?|defmacro)(?=\\s)",
+      "comment": "Only the first symbol is a definition. A dispatch function or protocol option after it keeps its normal scope.",
+      "begin": "(?<=\\()(defn-?|defmacro|defmulti|defprotocol)(?=\\s)",
       "beginCaptures": { "1": { "name": "storage.control.clojure" } },
-      "end": "(?=[()\\[\\]{}])",
+      "end": "(?=[:()\\[\\]{}])|(?<=\")",
       "name": "meta.definition.header.clojure",
       "patterns": [
         { "include": "#header" },
-        { "match": "[^\\s,;^()\\[\\]{}\"]+", "name": "entity.name.function.definition.clojure" }
+        {
+          "begin": "[^\\s,;^()\\[\\]{}\"]+",
+          "beginCaptures": { "0": { "name": "entity.name.function.definition.clojure" } },
+          "end": "(?=[:()\\[\\]{}])|(?<=\")",
+          "patterns": [{ "include": "source.clojure" }]
+        }
       ]
     },
     {
-      "begin": "(?<=\\()(def|defonce|defmulti)(?=\\s)",
+      "comment": "Leave the header before a string value or after the first docstring. Let the host grammar parse strings and escapes.",
+      "begin": "(?<=\\()(def)(?=\\s)",
       "beginCaptures": { "1": { "name": "storage.control.clojure" } },
-      "end": "(?=\\))",
+      "end": "(?=[\"#()\\[\\]{}])|(?<=\")",
       "patterns": [
         { "include": "source.clojure#metadata" },
         { "include": "source.clojure#comment" },
         {
+          "comment": "A string followed by ) is a value. TextMate cannot see the next line, so also treat a complete string ending the name's line as a value.",
           "begin": "(\\*[^\\s,;^()\\[\\]{}\"]+\\*)|([^\\s,;^()\\[\\]{}\"]+)",
           "beginCaptures": {
             "1": { "name": "entity.name.variable.dynamic.clojure" },
             "2": { "name": "entity.name.function.definition.clojure" }
           },
-          "end": "(?=\\))",
-          "patterns": [
-            {
-              "comment": "A string immediately followed by the closing parenthesis is the value of the var.",
-              "match": "\"(?:[^\"\\\\]|\\\\.)*\"(?=[\\s,]+[^\\s,;)]|[ \\t,]*$)",
-              "name": "string.quoted.double.docstring.clojure"
-            },
-            { "include": "source.clojure" }
-          ]
+          "end": "(?=[#()\\[\\]{}])|(?<=\")|\\G(?=[ \\t,]*\"(?:[^\"\\\\]|\\\\.)*\"[ \\t,]*(?:;|$))|(?=\"(?:[^\"\\\\]|\\\\.)*\"[ \\t,]*\\))",
+          "name": "meta.definition.header.clojure",
+          "patterns": [{ "include": "source.clojure" }]
         }
       ]
     },
@@ -75,14 +76,17 @@
       "name": "storage.control.clojure"
     },
     {
-      "comment": "Match known qualified definitions such as s/defn and mu/defn so calls like zip/deflate keep ordinary function highlighting.",
-      "begin": "(?<=\\()([\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*)/(def(?:n-?|macro|once|multi|method|protocol|record|type|interface|struct|inline|test-?|spec|schema|sc|ui)?)(?=\\s)",
+      "comment": "Stop after the declared name. Restrict both bare and qualified definitions to known forms so zip/deflate stays a call.",
+      "begin": "(?<=\\()(?:([\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*)/)?(def(?:n-?|macro|once|multi|method|protocol|record|type|interface|struct|inline|test-?|spec|schema|sc|ui)?)(?=\\s)",
       "beginCaptures": {
         "1": { "name": "entity.name.namespace.clojure" },
         "2": { "name": "storage.control.clojure" }
       },
-      "end": "([^\\s,;:#'`~@^()\\[\\]{}\"\\\\][^\\s,;()\\[\\]{}\"]*)|(?=[()\\[\\]{}\":])",
-      "endCaptures": { "1": { "name": "entity.name.function.definition.clojure" } },
+      "end": "(\\*[^\\s,;^()\\[\\]{}\"]+\\*)|([^\\s,;:#'`~@^()\\[\\]{}\"\\\\][^\\s,;()\\[\\]{}\"]*)|(?=[()\\[\\]{}\":])",
+      "endCaptures": {
+        "1": { "name": "entity.name.variable.dynamic.clojure" },
+        "2": { "name": "entity.name.function.definition.clojure" }
+      },
       "patterns": [{ "include": "#header" }]
     },
     {

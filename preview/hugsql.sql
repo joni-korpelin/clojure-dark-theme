@@ -10,8 +10,8 @@ where a.id in (:v*:author-ids)
 order by :i:sort-column desc
 limit :limit;
 
-/* :name add-books! :! :n
-   :doc Insert many books at once */
+/* :name add-books! :! :n */
+/* :doc Insert many books at once */
 insert into books (id, author_id, title)
 values :t*:books
 on conflict (id) do nothing;

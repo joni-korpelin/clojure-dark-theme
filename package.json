@@ -54,5 +54,12 @@
         "path": "./themes/clojure-dark-color-theme.json"
       }
     ]
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
   }
 }

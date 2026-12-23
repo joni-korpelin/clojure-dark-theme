@@ -1,50 +1,80 @@
 {
   "scopeName": "clojure-dark.sql.overrides",
-  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
+  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql -meta.table-reference.sql",
   "patterns": [
     {
-      "comment": "The host grammar takes the IF in CREATE TABLE IF NOT EXISTS as the table name.",
-      "match": "(?i)\\b(create(?:\\s+\\w+){1,3}?\\s+if)(?=\\s+not\\s+exists\\b)",
-      "name": "keyword.other.sql"
+      "comment": "Limit column declarations to the outer CREATE TABLE parentheses, including when there is no trailing semicolon.",
+      "begin": "(?i)(?:^[ \\t]*|\\b)(create(?:\\s+(?:temporary|temp|unlogged))?\\s+table(?:\\s+if\\s+not\\s+exists)?)\\b",
+      "beginCaptures": { "1": { "name": "keyword.other.create.sql" } },
+      "end": "(?i)(?=;|\\b(?:as|select)\\b)|\\)",
+      "patterns": [
+        {
+          "comment": "Leave the closing parenthesis for the CREATE TABLE rule.",
+          "begin": "\\(",
+          "end": "(?=[);])",
+          "applyEndPatternLast": true,
+          "patterns": [
+            {
+              "match": "(?i)(?:^|(?<=[,(]))[ \\t]*([a-z_][\\w$]*)(?=\\s+(?:uuid|jsonb?|bytea|citext|inet|cidr|tsvector|tsquery|bigserial|smallserial|serial|int[248]|float[48]|bool|timestamptz|timetz|interval|text|varchar|char|character|integer|int|bigint|smallint|numeric|decimal|real|double|boolean|date|time|timestamp)\\b)",
+              "captures": { "1": { "name": "clojure-dark.sql.column" } }
+            },
+            { "include": "#parentheses" },
+            { "include": "source.sql" }
+          ]
+        },
+        { "include": "source.sql" }
+      ]
     },
     {
-      "comment": "Column definitions, including names the host grammar reads as keywords.",
-      "match": "(?i)(?<=^|[\\s,(])(?!(?:type|cast|as|returns|column|default)\\s)[A-Za-z_][\\w$]*(?=\\s+(?:uuid|jsonb?|bytea|citext|inet|cidr|tsvector|tsquery|bigserial|smallserial|serial|int[248]|float[48]|bool|timestamptz|timetz|interval|text|varchar|char|character|integer|int|bigint|smallint|numeric|decimal|real|double|boolean|date|time|timestamp)\\b)",
-      "name": "clojure-dark.sql.column"
+      "comment": "The host consumes the space after ALTER TABLE. Leave it for the same table rule as DROP TABLE.",
+      "match": "(?i)^[ \\t]*(alter\\s+table)\\b",
+      "captures": { "1": { "name": "keyword.other.table.sql" } }
     },
     {
-      "comment": "Table with an optional schema and alias.",
-      "match": "(?i)(?<=\\bfrom |\\bjoin )(?<!distinct from )(?!(?:select|lateral|only|unnest)\\b)(?:([A-Za-z_][\\w$]*)(\\.))?([A-Za-z_][\\w$]*)(?![\\w$.(])(?:\\s+(as))?(?:\\s+(?!(?:as|where|join|left|right|inner|outer|cross|full|natural|on|set|order|group|limit|offset|values|select|using|union|having|returning|default|for|window|fetch|except|intersect|tablesample)\\b)([A-Za-z_][\\w$]*)\\b(?!\\s*\\())?",
+      "match": "(?i)\\b(add\\s+column(?:\\s+if\\s+not\\s+exists)?)\\s+([a-z_][\\w$]*)(?=\\s+\\w)",
       "captures": {
-        "1": {
-          "name": "constant.other.database-name.sql"
-        },
-        "3": {
-          "name": "clojure-dark.sql.table"
-        },
-        "4": {
-          "name": "keyword.other.alias.sql"
-        },
-        "5": {
-          "name": "constant.other.database-name.sql"
-        }
+        "1": { "name": "keyword.other.sql" },
+        "2": { "name": "clojure-dark.sql.column" }
       }
     },
     {
-      "match": "(?i)(?<=\\binto |\\bupdate |\\btable |\\breferences |\\bexists )(?!(?:if|set|only|select)\\b)(?:([A-Za-z_][\\w$]*)(\\.))?([A-Za-z_][\\w$]*)(?![\\w$.])",
-      "captures": {
-        "1": {
-          "name": "constant.other.database-name.sql"
-        },
-        "3": {
-          "name": "clojure-dark.sql.table"
-        }
+      "comment": "The host grammar takes IF in CREATE INDEX IF NOT EXISTS as the index name.",
+      "match": "(?i)(?:^[ \\t]*|\\b)(create(?:\\s+\\w+){1,3}?\\s+if)(?=\\s+not\\s+exists\\b)",
+      "name": "keyword.other.sql"
+    },
+    {
+      "comment": "Consume the separator after IS DISTINCT FROM so the comparison operand stays an expression.",
+      "match": "(?i)\\b(is\\s+(?:not\\s+)?distinct\\s+from)\\s+",
+      "captures": { "1": { "name": "keyword.other.sql" } }
+    },
+    {
+      "comment": "Start after the host's FROM or JOIN token. The separator can include a newline. Yield immediately for subqueries, functions and parameters.",
+      "begin": "(?i)(?<=\\bfrom|\\bjoin)(?<![:.]from|[:.]join)\\s+",
+      "name": "meta.table-reference.sql",
+      "end": "(?i)(?!(?:select|lateral|only|unnest)\\b)(?:([a-z_][\\w$]*)\\.)?([a-z_][\\w$]*)(?![\\w$.(])(?:\\s+(as)\\b)?(?:\\s+(?!(?:as|where|join|left|right|inner|outer|cross|full|natural|on|set|order|group|limit|offset|values|select|using|union|having|returning|default|for|window|fetch|except|intersect|tablesample)\\b)([a-z_][\\w$]*)\\b(?!\\s*\\())?|(?=\\S)",
+      "endCaptures": {
+        "1": { "name": "constant.other.database-name.sql" },
+        "2": { "name": "clojure-dark.sql.table" },
+        "3": { "name": "keyword.other.alias.sql" },
+        "4": { "name": "constant.other.database-name.sql" }
+      }
+    },
+    {
+      "comment": "Ignore parameter and column names such as :i:table and b.table.",
+      "begin": "(?i)(?<=\\binto|\\bupdate|\\btable|\\breferences|\\bexists)(?<![:.]into|[:.]update|[:.]table|[:.]references|[:.]exists)\\s+",
+      "name": "meta.table-reference.sql",
+      "end": "(?i)(?!(?:if|set|only|select)\\b)(?:([a-z_][\\w$]*)\\.)?([a-z_][\\w$]*)(?![\\w$.])|(?=\\S)",
+      "endCaptures": {
+        "1": { "name": "constant.other.database-name.sql" },
+        "2": { "name": "clojure-dark.sql.table" }
       }
     },
     {
       "comment": "CREATE INDEX ... ON table (columns)",
-      "match": "(?i)(?<=\\bon )(?!conflict\\b)([A-Za-z_][\\w$]*)(?=\\s+(?:using\\s+\\w+\\s*)?\\()",
-      "name": "clojure-dark.sql.table"
+      "begin": "(?i)(?<=\\bon)(?<![:.]on)\\s+",
+      "name": "meta.table-reference.sql",
+      "end": "(?i)(?!conflict\\b)([a-z_][\\w$]*)(?=\\s+(?:using\\s+\\w+\\s*)?\\()|(?=\\S)",
+      "endCaptures": { "1": { "name": "clojure-dark.sql.table" } }
     },
     {
       "match": "(?i)(?<![.\\w])(?:length|now)(?=\\()",
@@ -59,5 +89,17 @@
       "match": "(?i)(?<![.\\w])(?!(?:always|view|table)\\b)[A-Za-z_][\\w$]*(?=\\s+as\\s+(?:(?:not\\s+)?materialized\\s+)?\\()",
       "name": "clojure-dark.sql.table"
     }
-  ]
+  ],
+  "repository": {
+    "parentheses": {
+      "comment": "The host can consume '(' with a function name. Start just after it unless \\G marks the start of our own group. Try this before the end rule so empty calls also balance.",
+      "begin": "(?<=\\()(?!\\G)|\\(",
+      "end": "\\)|(?=;)",
+      "applyEndPatternLast": true,
+      "patterns": [
+        { "include": "#parentheses" },
+        { "include": "source.sql" }
+      ]
+    }
+  }
 }

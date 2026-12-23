@@ -1,6 +1,6 @@
 {
   "scopeName": "clojure-dark.hugsql",
-  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql, L:source.pgsql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
+  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql -meta.table-reference.sql, L:source.pgsql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
   "patterns": [
     {
       "comment": "-- :name get-book :? :1",
@@ -41,7 +41,7 @@
     },
     {
       "comment": "Clojure expressions are matched one line at a time, because HugSQL lets a form open in one comment and close in another.",
-      "match": "(--~)(.*)$",
+      "match": "(--[ \\t]*~)(.*)$",
       "captures": {
         "1": {
           "name": "comment.line.double-dash.sql"
@@ -57,7 +57,7 @@
       }
     },
     {
-      "begin": "/\\*~",
+      "begin": "/\\*[ \\t]*~",
       "beginCaptures": {
         "0": {
           "name": "comment.block.sql"
@@ -94,7 +94,7 @@
     "header": {
       "patterns": [
         {
-          "match": "(:(?:name|snip)-?)\\s+([^\\s:*][^\\s]*)",
+          "match": "(:(?:name|snip)-?)\\s+([^\\s:*](?:(?!\\*/)\\S)*)",
           "captures": {
             "1": {
               "name": "constant.keyword.clojure"
@@ -132,7 +132,7 @@
           }
         },
         {
-          "match": ":[^\\s]+",
+          "match": ":(?:(?!\\*/)\\S)+",
           "name": "constant.keyword.clojure"
         }
       ]

@@ -8,6 +8,10 @@
       "name": "constant.character.escape.clojure"
     },
     {
+      "comment": "After a literal \\(, consume the separator so the host's call rule cannot treat the next form as a function name.",
+      "match": "(?<=\\\\\\()[ \\t,]+"
+    },
+    {
       "begin": "(?<=\\()(ns)(?=\\s)",
       "beginCaptures": { "1": { "name": "storage.control.clojure" } },
       "end": "(?=[()\\[\\]{}])",

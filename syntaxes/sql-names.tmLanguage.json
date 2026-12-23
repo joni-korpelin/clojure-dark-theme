@@ -16,6 +16,27 @@
       "name": "keyword.other.sql"
     },
     {
+      "comment": "Keep SQL visible in DO blocks, function bodies and MySQL DELIMITER $$ scripts. The opening tag may be on the next line.",
+      "begin": "(?i)(?<=\\bdo|\\bas|\\bplpgsql|\\bdelimiter)\\s+(?=\\$|$)",
+      "end": "(?=\\S)",
+      "applyEndPatternLast": true,
+      "patterns": [
+        {
+          "comment": "R: lets the closing tag win over a new dollar-quoted string.",
+          "begin": "(\\$(?:[[:alpha:]_]\\w*)?\\$)",
+          "end": "\\1",
+          "name": "meta.dollar-quote.sql",
+          "patterns": [{ "include": "source.sql" }]
+        }
+      ]
+    },
+    {
+      "comment": "Only the exact opening tag closes a dollar-quoted string. A dollar sign within an identifier cannot start one.",
+      "begin": "(?<![\\w$])(\\$(?:[[:alpha:]_]\\w*)?\\$)",
+      "end": "\\1",
+      "name": "string.quoted.other.dollar.sql"
+    },
+    {
       "match": "\\$\\d+",
       "name": "clojure-dark.sql.parameter"
     },

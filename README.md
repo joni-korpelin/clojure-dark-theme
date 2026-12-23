@@ -10,7 +10,7 @@ A dark VS Code theme for Clojure development, based 100% on my own preferences.
 
 ![Markdown source with muted headings, inline code, links and Clojure code blocks](images/markdown-example.png)
 
-## SQL and HugSQL
+## SQL, HugSQL, yesql and jeesql
 
 ![SQL queries with blue table names, teal columns, HugSQL parameters and an embedded Clojure expression](images/sql-example.png)
 

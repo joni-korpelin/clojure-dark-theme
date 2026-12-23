@@ -1,7 +1,65 @@
 {
   "scopeName": "clojure-dark.hugsql",
-  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql -meta.table-reference.sql, L:source.pgsql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
+  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql -meta.table-reference.sql -meta.dollar-quote.sql, L:source.pgsql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql -meta.dollar-quote.pgsql",
   "patterns": [
+    {
+      "comment": "yesql and jeesql: -- name: get-book, followed by options and docstring lines until the first line that is not a comment.",
+      "begin": "^\\s*(--)\\s*(name:)\\s*([^\\s:]\\S*)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.line.double-dash.sql"
+        },
+        "2": {
+          "name": "constant.keyword.clojure"
+        },
+        "3": {
+          "name": "entity.name.function.definition.clojure"
+        }
+      },
+      "end": "^(?!\\s*--)|^(?=\\s*--\\s*(?:name:|~|:(?:name-?|snip-?|doc|command|result|file|require|meta)(?:\\s|$)))",
+      "name": "meta.header.hugsql",
+      "patterns": [
+        {
+          "comment": "Include the newline so Clojure can recognize literals that need a trailing delimiter.",
+          "match": "^\\s*(--)\\s*((?:single\\?|return-keys|fetch-size|row-fn|default-parameters|info-[A-Za-z0-9-]+):)\\s*(.*\\n)",
+          "captures": {
+            "1": {
+              "name": "comment.line.double-dash.sql"
+            },
+            "2": {
+              "name": "constant.keyword.clojure"
+            },
+            "3": {
+              "name": "meta.embedded.block.clojure",
+              "patterns": [
+                {
+                  "comment": "Calva expects a separator before literals, which compact options like --single?:true omit.",
+                  "match": "(?<=:)(?:(true|false)|(nil))(?=\\s*$)",
+                  "captures": {
+                    "1": { "name": "constant.language.boolean.clojure" },
+                    "2": { "name": "constant.language.nil.clojure" }
+                  }
+                },
+                {
+                  "include": "source.clojure"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s*(--)\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "comment.line.double-dash.sql"
+            },
+            "2": {
+              "name": "string.quoted.double.docstring.clojure"
+            }
+          }
+        }
+      ]
+    },
     {
       "comment": "-- :name get-book :? :1",
       "begin": "(--)\\s*(?=:(?:name-?|snip-?|doc|command|result|file|require|meta)(?:\\s|$))",
@@ -139,7 +197,7 @@
     },
     "parameter": {
       "comment": "Skips ::casts and escaped colons.",
-      "match": "(?<![:\\\\\\w])(:(?:(?:v|value|t|tuple|i|identifier|snip|sqlvec)\\*?|sql)(?=:[A-Za-z_]))?(:[A-Za-z_][\\w.?!+-]*(?:/[A-Za-z_][\\w.?!+-]*)?)",
+      "match": "(?<![:\\\\\\w])(:(?:(?:v|value|t|tuple|i|identifier|snip|sqlvec)\\*?|sql)(?=:[A-Za-z_]))?(:[A-Za-z_][\\w.?!-]*(?:/[A-Za-z_][\\w.?!-]*)?)",
       "captures": {
         "1": {
           "name": "clojure-dark.sql.parameter-type"

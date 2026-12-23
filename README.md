@@ -13,9 +13,15 @@ A dark VS Code theme for Clojure development, based 100% on my own preferences.
 ## Optional Calva settings
 
 [Calva](https://marketplace.visualstudio.com/items?itemName=betterthantomorrow.calva)
-controls bracket colors and the dimming of `(comment …)` and `#_` forms.
+controls the dimming of `(comment …)` and `#_` forms.
 To use my settings, copy the `calva.highlight.*` entries from the
 [preview settings](preview/.vscode/settings.json) into your VS Code `settings.json`.
+
+## Using other themes
+
+Besides the colors, this extension improves how VS Code recognizes Clojure and SQL syntax.
+That part keeps working even if you switch to another theme, so Clojure and SQL may look
+slightly different there too. Disable the extension to turn it off.
 
 ---
 

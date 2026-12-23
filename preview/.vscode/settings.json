@@ -1,6 +1,5 @@
 {
   "workbench.colorTheme": "Clojure Dark",
-  "calva.highlight.bracketColors": ["#869FB7", "#A992CB", "#80A991"],
   "calva.highlight.matchedBracketStyle": {
     "backgroundColor": "#A6E38820",
     "border": "1px solid #A6E388",

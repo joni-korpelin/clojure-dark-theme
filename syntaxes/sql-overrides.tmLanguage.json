@@ -1,0 +1,63 @@
+{
+  "scopeName": "clojure-dark.sql.overrides",
+  "injectionSelector": "L:source.sql -comment -string",
+  "patterns": [
+    {
+      "comment": "The host grammar takes the IF in CREATE TABLE IF NOT EXISTS as the table name.",
+      "match": "(?i)\\b(create(?:\\s+\\w+){1,3}?\\s+if)(?=\\s+not\\s+exists\\b)",
+      "name": "keyword.other.sql"
+    },
+    {
+      "comment": "Column definitions, including names the host grammar reads as keywords.",
+      "match": "(?i)(?<=^|[\\s,(])(?!(?:type|cast|as|returns|column|default)\\s)[A-Za-z_][\\w$]*(?=\\s+(?:uuid|jsonb?|bytea|citext|inet|cidr|tsvector|tsquery|bigserial|smallserial|serial|int[248]|float[48]|bool|timestamptz|timetz|interval|text|varchar|char|character|integer|int|bigint|smallint|numeric|decimal|real|double|boolean|date|time|timestamp)\\b)",
+      "name": "clojure-dark.sql.column"
+    },
+    {
+      "comment": "Table with an optional schema and alias.",
+      "match": "(?i)(?<=\\bfrom |\\bjoin )(?<!distinct from )(?!(?:select|lateral|only|unnest)\\b)(?:([A-Za-z_][\\w$]*)(\\.))?([A-Za-z_][\\w$]*)(?![\\w$.(])(?:\\s+(as))?(?:\\s+(?!(?:as|where|join|left|right|inner|outer|cross|full|natural|on|set|order|group|limit|offset|values|select|using|union|having|returning|default|for|window|fetch|except|intersect|tablesample)\\b)([A-Za-z_][\\w$]*)\\b(?!\\s*\\())?",
+      "captures": {
+        "1": {
+          "name": "constant.other.database-name.sql"
+        },
+        "3": {
+          "name": "clojure-dark.sql.table"
+        },
+        "4": {
+          "name": "keyword.other.alias.sql"
+        },
+        "5": {
+          "name": "constant.other.database-name.sql"
+        }
+      }
+    },
+    {
+      "match": "(?i)(?<=\\binto |\\bupdate |\\btable |\\breferences |\\bexists )(?!(?:if|set|only|select)\\b)(?:([A-Za-z_][\\w$]*)(\\.))?([A-Za-z_][\\w$]*)(?![\\w$.])",
+      "captures": {
+        "1": {
+          "name": "constant.other.database-name.sql"
+        },
+        "3": {
+          "name": "clojure-dark.sql.table"
+        }
+      }
+    },
+    {
+      "comment": "CREATE INDEX ... ON table (columns)",
+      "match": "(?i)(?<=\\bon )(?!conflict\\b)([A-Za-z_][\\w$]*)(?=\\s+(?:using\\s+\\w+\\s*)?\\()",
+      "name": "clojure-dark.sql.table"
+    },
+    {
+      "match": "(?i)(?<![.\\w])(?:length|now)(?=\\()",
+      "name": "support.function.sql"
+    },
+    {
+      "match": "(?i)(?<![.\\w])name(?![\\w(.])",
+      "name": "clojure-dark.sql.column"
+    },
+    {
+      "comment": "Names of common table expressions.",
+      "match": "(?i)(?<![.\\w])(?!(?:always|view|table)\\b)[A-Za-z_][\\w$]*(?=\\s+as\\s+(?:(?:not\\s+)?materialized\\s+)?\\()",
+      "name": "clojure-dark.sql.table"
+    }
+  ]
+}

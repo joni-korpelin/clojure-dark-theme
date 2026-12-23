@@ -8,7 +8,12 @@
     "macro.definition:clojure": { "foreground": "#00A2FF", "bold": true },
     "namespace:clojure": "#C19760",
     "variable:clojure": "#D6C269",
-    "variable.defaultLibrary:clojure": "#FFA3BC"
+    "variable.defaultLibrary:clojure": "#FFA3BC",
+    "struct:postgres": "#00A2FF",
+    "function:postgres": "#00A2FF",
+    "type:postgres": "#FFD580",
+    "variable:postgres": "#00B882",
+    "namespace:postgres": "#C19760"
   },
   "colors": {
     "foreground": "#BCC8D4",
@@ -95,6 +100,7 @@
     "tab.activeBorderTop": "#80BFFF",
     "tab.inactiveBackground": "#0A1016",
     "panel.background": "#0E141B",
+    "panel.border": "#304458",
     "statusBar.background": "#1C3044",
     "statusBar.noFolderBackground": "#1C3044",
     "titleBar.activeBackground": "#080D12"
@@ -227,6 +233,73 @@
       "name": "Clojure nil",
       "scope": "constant.language.nil.clojure",
       "settings": { "foreground": "#D49B75" }
+    },
+    {
+      "name": "Variables and parameters",
+      "scope": ["variable", "clojure-dark.sql.parameter"],
+      "settings": { "foreground": "#D6C269" }
+    },
+    {
+      "name": "Built-in variables",
+      "scope": ["variable.language", "support.variable"],
+      "settings": { "foreground": "#FFA3BC" }
+    },
+    {
+      "name": "Properties, object keys and HTML attributes",
+      "scope": [
+        "variable.other.property",
+        "variable.other.object.property",
+        "variable.other.constant.property",
+        "variable.other.constant.object.property",
+        "variable.object.property",
+        "support.variable.property",
+        "meta.object-literal.key",
+        "entity.other.attribute-name",
+        "entity.name.tag.yaml",
+        "source support.type.property-name",
+        "source support.type.vendored.property-name"
+      ],
+      "settings": { "foreground": "#00B882" }
+    },
+    {
+      "name": "Built-in classes",
+      "scope": "support.class",
+      "settings": { "foreground": "#FFD580" }
+    },
+    {
+      "name": "HTML tags and CSS selectors",
+      "scope": ["entity.name.tag", "source.css entity.other.attribute-name"],
+      "settings": { "foreground": "#00A2FF" }
+    },
+    {
+      "name": "HTML tag brackets",
+      "scope": "punctuation.definition.tag",
+      "settings": { "foreground": "#8B9FB1" }
+    },
+    {
+      "name": "CSS values and units, HTML entities",
+      "scope": ["keyword.other.unit", "support.constant", "constant.other.color", "constant.character.entity"],
+      "settings": { "foreground": "#FFB77D" }
+    },
+    {
+      "name": "SQL schemas and table aliases",
+      "scope": "constant.other.database-name.sql",
+      "settings": { "foreground": "#C19760" }
+    },
+    {
+      "name": "SQL columns",
+      "scope": ["constant.other.table-name.sql", "clojure-dark.sql.column"],
+      "settings": { "foreground": "#00B882" }
+    },
+    {
+      "name": "SQL tables",
+      "scope": "clojure-dark.sql.table",
+      "settings": { "foreground": "#00A2FF" }
+    },
+    {
+      "name": "SQL types",
+      "scope": "storage.type.sql",
+      "settings": { "foreground": "#FFD580" }
     },
     {
       "name": "Control flow and definitions",

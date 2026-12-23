@@ -1,7 +1,12 @@
 {
   "scopeName": "clojure-dark.injections",
-  "injectionSelector": "L:source.clojure -comment -string",
+  "injectionSelector": "L:source.clojure -comment -string, L:meta.embedded.block.clojure -comment -string",
   "patterns": [
+    {
+      "comment": "The host grammars read character literals as symbols, and \\( as an opening parenthesis.",
+      "match": "\\\\(?:(?:newline|space|tab|return|formfeed|backspace|u[0-9a-fA-F]{4}|o[0-7]{1,3})(?=[\\s,()\\[\\]{}\";\\\\]|$)|.)",
+      "name": "constant.character.escape.clojure"
+    },
     {
       "begin": "(?<=\\()(ns)(?=\\s)",
       "beginCaptures": { "1": { "name": "storage.control.clojure" } },
@@ -64,6 +69,17 @@
       "comment": "Special forms that the VS Code and Calva grammars treat as function calls.",
       "match": "(?<=\\()(?:\\.|new|quote|set!|var|monitor-enter|monitor-exit|(?:case|deftype|fn|let|letfn|loop|reify|clojure\\.core/import)\\*)(?=[\\s,()\\[\\]{}\";]|$)",
       "name": "storage.control.clojure"
+    },
+    {
+      "comment": "Match known qualified definitions such as s/defn and mu/defn so calls like zip/deflate keep ordinary function highlighting.",
+      "begin": "(?<=\\()([\\p{L}._+!?=<>-][\\w.:+*!?=<>-]*)/(def(?:n-?|macro|once|multi|method|protocol|record|type|interface|struct|inline|test-?|spec|schema|sc|ui)?)(?=\\s)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.namespace.clojure" },
+        "2": { "name": "storage.control.clojure" }
+      },
+      "end": "([^\\s,;:#'`~@^()\\[\\]{}\"\\\\][^\\s,;()\\[\\]{}\"]*)|(?=[()\\[\\]{}\":])",
+      "endCaptures": { "1": { "name": "entity.name.function.definition.clojure" } },
+      "patterns": [{ "include": "#header" }]
     },
     {
       "comment": "Split qualified calls when the host grammar would color the entire symbol as a function.",

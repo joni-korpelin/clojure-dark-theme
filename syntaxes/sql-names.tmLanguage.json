@@ -1,0 +1,31 @@
+{
+  "scopeName": "clojure-dark.sql.names",
+  "injectionSelector": "R:source.sql -comment -string",
+  "patterns": [
+    {
+      "comment": "R: means these only match text the host grammar leaves unlabeled.",
+      "match": "(?i)\\b(?:true|false)\\b",
+      "name": "constant.language.boolean.sql"
+    },
+    {
+      "match": "(?i)\\b(?:uuid|jsonb?|bytea|citext|inet|cidr|tsvector|tsquery|bigserial|smallserial|serial|int[248]|float[48]|bool|timestamptz|timetz|interval)\\b",
+      "name": "storage.type.sql"
+    },
+    {
+      "match": "(?i)\\b(?:if|conflict|do|nothing|returning|using|void|plpgsql|concurrently|materialized|lateral|over|partition|filter|ilike|cascade|restrict|column|foreign|view|extension|trigger|rename|any|all|some|natural|similar|temporary|temp|unlogged|explain|analyze|vacuum|each|excluded|deferrable|initially|deferred|only|offset|current_(?:date|time|timestamp)|enum(?=\\s*\\()|comment(?=\\s+on\\b))\\b",
+      "name": "keyword.other.sql"
+    },
+    {
+      "match": "(?<!:):[A-Za-z][\\w.*-]*|\\$\\d+",
+      "name": "clojure-dark.sql.parameter"
+    },
+    {
+      "match": "\\b[A-Za-z_][\\w$]*(?=\\()",
+      "name": "support.function.sql"
+    },
+    {
+      "match": "\\b[A-Za-z_][\\w$]*\\b",
+      "name": "clojure-dark.sql.column"
+    }
+  ]
+}

@@ -4,7 +4,8 @@
   "description": "A dark VS Code theme with distinct colors for Clojure forms, keywords, and function names.",
   "version": "0.0.1",
   "license": "0BSD",
-  "publisher": "local",
+  "publisher": "JoniKorpelin",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/joni-korpelin/clojure-dark-theme.git"
@@ -16,15 +17,28 @@
   "keywords": ["clojure", "clojurescript", "edn", "dark"],
   "files": [
     "LICENSE",
+    "images/icon.png",
     "themes/clojure-dark-color-theme.json",
-    "syntaxes/clojure.tmLanguage.json"
+    "syntaxes/clojure.tmLanguage.json",
+    "syntaxes/sql-names.tmLanguage.json",
+    "syntaxes/sql-overrides.tmLanguage.json"
   ],
   "contributes": {
     "grammars": [
       {
         "scopeName": "clojure-dark.injections",
-        "injectTo": ["source.clojure"],
+        "injectTo": ["source.clojure", "text.html.markdown"],
         "path": "./syntaxes/clojure.tmLanguage.json"
+      },
+      {
+        "scopeName": "clojure-dark.sql.overrides",
+        "injectTo": ["source.sql"],
+        "path": "./syntaxes/sql-overrides.tmLanguage.json"
+      },
+      {
+        "scopeName": "clojure-dark.sql.names",
+        "injectTo": ["source.sql"],
+        "path": "./syntaxes/sql-names.tmLanguage.json"
       }
     ],
     "themes": [

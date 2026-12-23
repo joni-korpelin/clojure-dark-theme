@@ -2,7 +2,7 @@
   "name": "clojure-dark",
   "displayName": "Clojure Dark",
   "description": "A dark VS Code theme with distinct colors for Clojure forms, keywords, and function names.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "license": "0BSD",
   "publisher": "JoniKorpelin",
   "icon": "images/icon.png",
@@ -13,8 +13,15 @@
   "engines": {
     "vscode": "^1.70.0"
   },
-  "categories": ["Themes"],
-  "keywords": ["clojure", "clojurescript", "edn", "dark"],
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "clojure",
+    "clojurescript",
+    "edn",
+    "dark"
+  ],
   "files": [
     "LICENSE",
     "images/icon.png",
@@ -28,22 +35,34 @@
     "grammars": [
       {
         "scopeName": "clojure-dark.injections",
-        "injectTo": ["source.clojure", "text.html.markdown", "source.sql", "source.pgsql"],
+        "injectTo": [
+          "source.clojure",
+          "text.html.markdown",
+          "source.sql",
+          "source.pgsql"
+        ],
         "path": "./syntaxes/clojure.tmLanguage.json"
       },
       {
         "scopeName": "clojure-dark.hugsql",
-        "injectTo": ["source.sql", "source.pgsql"],
+        "injectTo": [
+          "source.sql",
+          "source.pgsql"
+        ],
         "path": "./syntaxes/hugsql.tmLanguage.json"
       },
       {
         "scopeName": "clojure-dark.sql.overrides",
-        "injectTo": ["source.sql"],
+        "injectTo": [
+          "source.sql"
+        ],
         "path": "./syntaxes/sql-overrides.tmLanguage.json"
       },
       {
         "scopeName": "clojure-dark.sql.names",
-        "injectTo": ["source.sql"],
+        "injectTo": [
+          "source.sql"
+        ],
         "path": "./syntaxes/sql-names.tmLanguage.json"
       }
     ],

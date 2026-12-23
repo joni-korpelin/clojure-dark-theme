@@ -1,6 +1,6 @@
 {
   "scopeName": "clojure-dark.sql.overrides",
-  "injectionSelector": "L:source.sql -comment -string",
+  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
   "patterns": [
     {
       "comment": "The host grammar takes the IF in CREATE TABLE IF NOT EXISTS as the table name.",

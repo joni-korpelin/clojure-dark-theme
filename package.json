@@ -20,6 +20,7 @@
     "images/icon.png",
     "themes/clojure-dark-color-theme.json",
     "syntaxes/clojure.tmLanguage.json",
+    "syntaxes/hugsql.tmLanguage.json",
     "syntaxes/sql-names.tmLanguage.json",
     "syntaxes/sql-overrides.tmLanguage.json"
   ],
@@ -27,8 +28,13 @@
     "grammars": [
       {
         "scopeName": "clojure-dark.injections",
-        "injectTo": ["source.clojure", "text.html.markdown"],
+        "injectTo": ["source.clojure", "text.html.markdown", "source.sql", "source.pgsql"],
         "path": "./syntaxes/clojure.tmLanguage.json"
+      },
+      {
+        "scopeName": "clojure-dark.hugsql",
+        "injectTo": ["source.sql", "source.pgsql"],
+        "path": "./syntaxes/hugsql.tmLanguage.json"
       },
       {
         "scopeName": "clojure-dark.sql.overrides",

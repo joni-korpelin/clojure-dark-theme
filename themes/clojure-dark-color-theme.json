@@ -292,6 +292,11 @@
       "settings": { "foreground": "#00B882" }
     },
     {
+      "name": "HugSQL parameter types such as :v* and :i",
+      "scope": "clojure-dark.sql.parameter-type",
+      "settings": { "foreground": "#B39ACD" }
+    },
+    {
       "name": "SQL tables",
       "scope": "clojure-dark.sql.table",
       "settings": { "foreground": "#00A2FF" }

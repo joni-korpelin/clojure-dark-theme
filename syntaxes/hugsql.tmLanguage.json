@@ -1,0 +1,153 @@
+{
+  "scopeName": "clojure-dark.hugsql",
+  "injectionSelector": "L:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql, L:source.pgsql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
+  "patterns": [
+    {
+      "comment": "-- :name get-book :? :1",
+      "begin": "(--)\\s*(?=:(?:name-?|snip-?|doc|command|result|file|require|meta)(?:\\s|$))",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.line.double-dash.sql"
+        }
+      },
+      "end": "$",
+      "name": "meta.header.hugsql",
+      "patterns": [
+        {
+          "include": "#header"
+        }
+      ]
+    },
+    {
+      "comment": "/* :name get-book :? :1 */",
+      "begin": "(/\\*)\\s*(?=:(?:name-?|snip-?|doc|command|result|file|require|meta)(?:\\s|$))",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.block.sql"
+        }
+      },
+      "end": "\\*/",
+      "endCaptures": {
+        "0": {
+          "name": "comment.block.sql"
+        }
+      },
+      "name": "meta.header.hugsql",
+      "patterns": [
+        {
+          "include": "#header"
+        }
+      ]
+    },
+    {
+      "comment": "Clojure expressions are matched one line at a time, because HugSQL lets a form open in one comment and close in another.",
+      "match": "(--~)(.*)$",
+      "captures": {
+        "1": {
+          "name": "comment.line.double-dash.sql"
+        },
+        "2": {
+          "name": "meta.embedded.block.clojure",
+          "patterns": [
+            {
+              "include": "source.clojure"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "begin": "/\\*~",
+      "beginCaptures": {
+        "0": {
+          "name": "comment.block.sql"
+        }
+      },
+      "end": "~?\\*/",
+      "endCaptures": {
+        "0": {
+          "name": "comment.block.sql"
+        }
+      },
+      "name": "meta.expression.hugsql",
+      "patterns": [
+        {
+          "match": "((?:(?!~?\\*/).)+)",
+          "captures": {
+            "1": {
+              "name": "meta.embedded.block.clojure",
+              "patterns": [
+                {
+                  "include": "source.clojure"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "include": "#parameter"
+    }
+  ],
+  "repository": {
+    "header": {
+      "patterns": [
+        {
+          "match": "(:(?:name|snip)-?)\\s+([^\\s:*][^\\s]*)",
+          "captures": {
+            "1": {
+              "name": "constant.keyword.clojure"
+            },
+            "2": {
+              "name": "entity.name.function.definition.clojure"
+            }
+          }
+        },
+        {
+          "match": "(:doc)(?:\\s+((?:(?!\\*/).)*))?",
+          "captures": {
+            "1": {
+              "name": "constant.keyword.clojure"
+            },
+            "2": {
+              "name": "string.quoted.double.docstring.clojure"
+            }
+          }
+        },
+        {
+          "match": "(:(?:require|meta))\\s+((?:(?!\\*/).)+)",
+          "captures": {
+            "1": {
+              "name": "constant.keyword.clojure"
+            },
+            "2": {
+              "name": "meta.embedded.block.clojure",
+              "patterns": [
+                {
+                  "include": "source.clojure"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": ":[^\\s]+",
+          "name": "constant.keyword.clojure"
+        }
+      ]
+    },
+    "parameter": {
+      "comment": "Skips ::casts and escaped colons.",
+      "match": "(?<![:\\\\\\w])(:(?:(?:v|value|t|tuple|i|identifier|snip|sqlvec)\\*?|sql)(?=:[A-Za-z_]))?(:[A-Za-z_][\\w.?!+-]*(?:/[A-Za-z_][\\w.?!+-]*)?)",
+      "captures": {
+        "1": {
+          "name": "clojure-dark.sql.parameter-type"
+        },
+        "2": {
+          "name": "clojure-dark.sql.parameter"
+        }
+      }
+    }
+  }
+}

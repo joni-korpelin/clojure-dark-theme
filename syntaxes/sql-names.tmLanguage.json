@@ -1,6 +1,6 @@
 {
   "scopeName": "clojure-dark.sql.names",
-  "injectionSelector": "R:source.sql -comment -string",
+  "injectionSelector": "R:source.sql -comment -string -meta.embedded -meta.header.hugsql -meta.expression.hugsql",
   "patterns": [
     {
       "comment": "R: means these only match text the host grammar leaves unlabeled.",
@@ -16,7 +16,7 @@
       "name": "keyword.other.sql"
     },
     {
-      "match": "(?<!:):[A-Za-z][\\w.*-]*|\\$\\d+",
+      "match": "\\$\\d+",
       "name": "clojure-dark.sql.parameter"
     },
     {
